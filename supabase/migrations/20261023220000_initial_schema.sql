@@ -752,14 +752,14 @@ insert into public.exams (
     '10000000-0000-0000-0000-000000000001',
     'SSC CGL · Foundation Mock',
     'Build your foundation with a focused mix of quantitative aptitude, reasoning, English and general awareness.',
-    10, 10, 0.25, true
+    10, 5, 1, true
   ),
   (
     '20000000-0000-0000-0000-000000000002',
     '10000000-0000-0000-0000-000000000002',
     'IBPS PO · Prelims Practice',
     'Sharpen your speed and accuracy with exam-style numerical ability, logical reasoning and English questions.',
-    10, 5, 0.25, true
+    10, 5, 1, true
   )
 on conflict (id) do update
 set category_id = excluded.category_id,

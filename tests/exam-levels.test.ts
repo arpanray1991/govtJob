@@ -7,7 +7,7 @@ function exam(series: string, level: number, completed = false, unlocked = true)
   return {
     id: `${series}-${level}`, series_id: series, level, title: series,
     category_id: "category", description: "", duration_minutes: 10,
-    total_marks: 10, negative_marking_rate: 0.25, question_count: 5,
+    total_marks: 5, negative_marking_rate: 1, question_count: 5,
     categories: { id: "category", name: "SSC", slug: "ssc", icon: "landmark" },
     completed, unlocked, best_score: completed ? 0 : null,
     latest_score: completed ? -2.5 : null, latest_result_id: completed ? "result" : null

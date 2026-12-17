@@ -1,4 +1,4 @@
-# Supabase setup
+# Legacy Supabase setup
 
 The app uses Supabase Auth and Postgres RPC functions for the exam catalog,
 timed attempts, saved progress, results, dashboards, and leaderboards.

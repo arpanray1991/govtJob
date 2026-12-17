@@ -167,8 +167,8 @@ test("Postgres migrations preserve attempts and enforce ten-level progress end t
       const latestId = await submit(retry.id, wrong);
       assert.equal(await submit(retry.id, wrong), latestId);
       const first = (await catalog()).find(e => e.id === ssc)!;
-      assert.equal(first.best_score, 10);
-      assert.equal(first.latest_score, -2.5);
+      assert.equal(first.best_score, 5);
+      assert.equal(first.latest_score, -5);
       assert.equal(first.latest_result_id, latestId);
       assert.equal((await catalog()).find(e => e.id === levelId(ssc, 2))!.best_score, 0);
     });
@@ -209,8 +209,8 @@ test("Postgres migrations preserve attempts and enforce ten-level progress end t
       assert.ok(dashboard.history.every(row => row.exam_id === ibps));
       const rows = await catalog();
       assert.equal(rows.filter(e => e.series_id === ssc && e.completed).length, 10);
-      assert.equal(rows.find(e => e.id === ssc)!.best_score, 10);
-      assert.equal(rows.find(e => e.id === ssc)!.latest_score, -2.5);
+      assert.equal(rows.find(e => e.id === ssc)!.best_score, 5);
+      assert.equal(rows.find(e => e.id === ssc)!.latest_score, -5);
     });
 
     await t.test("marks and unlocks are isolated between users and anonymous visitors", async () => {

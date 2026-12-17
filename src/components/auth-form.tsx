@@ -21,7 +21,7 @@ function Form({ register }: { register: boolean }) {
   const [success, setSuccess] = useState(false);
   async function submit(event: React.FormEvent) {
     event.preventDefault();
-    if (!isConfigured) { setError("Connect Supabase before signing in. See the project README for setup."); return; }
+    if (!isConfigured) { setError("Configure MySQL before signing in. See the project README for setup."); return; }
     setBusy(true); setError("");
     const supabase = createClient();
     const result = register
@@ -33,7 +33,7 @@ function Form({ register }: { register: boolean }) {
     else { router.push(next); router.refresh(); }
   }
   async function google() {
-    if (!isConfigured) { setError("Connect Supabase and enable Google OAuth to continue."); return; }
+    if (!isConfigured) { setError("Configure MySQL before signing in."); return; }
     setBusy(true); setError("");
     const { error } = await createClient().auth.signInWithOAuth({ provider: "google", options: { redirectTo: `${location.origin}/auth/callback?next=${encodeURIComponent(next)}` } });
     if (error) { setError(error.message); setBusy(false); }

@@ -70,7 +70,7 @@ export function Catalog() {
           <div className="exam-card-top"><span className={clsx("exam-category-icon", exam.categories.slug === "banking" && "bank-icon")}><CategoryIcon category={exam.categories} size={25} /></span><span className={clsx("exam-badge", index === 0 && "popular")}>10 PROGRESSIVE LEVELS</span></div>
           <div className="exam-category-label">{exam.categories.name} EXAM PREPARATION</div><h3>{exam.title}</h3><p className="exam-description">{exam.description}</p>
           <div className="exam-metrics"><span><FileQuestion size={16} /><strong>{exam.question_count}</strong> questions / set</span><span><Clock3 size={16} /><strong>{exam.duration_minutes}</strong> mins / set</span><span><Target size={16} /><strong>{exam.total_marks}</strong> marks / set</span></div>
-          <div className="exam-marking"><span className="green-dot" />Full solutions included<span>−{exam.negative_marking_rate}× per wrong answer</span></div>
+          <div className="exam-marking"><span className="green-dot" />Full solutions included<span>−1 mark per wrong answer</span></div>
           <div className="exam-card-actions"><Link href={`/exam/${next?.id ?? exam.id}`} className="button button-outline">{next ? `Continue level ${next.level}` : "Retry level 1"} <ArrowRight size={16} /></Link><span className="metric-note">{levels.filter(level => level.completed).length} / {levels.length} completed</span></div>
           <details className="level-details"><summary>View all levels &amp; marks</summary><ExamLevels exams={levels} /></details>
         </article>;

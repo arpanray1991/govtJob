@@ -39,7 +39,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
     <div className="main-wrap">
       <header className="topbar">
         <div className="topbar-left"><button className="mobile-menu icon-button" aria-label="Open menu" onClick={() => setOpen(true)}><Menu size={22} /></button><span className="breadcrumb">Your next chapter starts here</span><span className="live-dot" /><span className="topbar-label">LET&apos;S MAKE IT COUNT</span></div>
-        <div className="topbar-right">{user ? <><Link href="/profile" className="user-chip"><span className="avatar">{(user.user_metadata.full_name || user.email || "U").slice(0, 1).toUpperCase()}</span><span>{user.user_metadata.full_name || "My profile"}</span></Link><button className="icon-button" aria-label="Sign out" onClick={signOut}><LogOut size={18} /></button></> : <><Link href="/login" className="login-link">Log in</Link><Link href="/register" className="button button-dark small">Get started <ArrowUpRight size={15} /></Link></>}</div>
+        <div className="topbar-right">{user ? <><Link href="/profile" className="user-chip"><span className="avatar">{(user.user_metadata?.full_name || user.email || "U").slice(0, 1).toUpperCase()}</span><span>{user.user_metadata?.full_name || "My profile"}</span></Link><button className="icon-button" aria-label="Sign out" onClick={signOut}><LogOut size={18} /></button></> : <><Link href="/login" className="login-link">Log in</Link><Link href="/register" className="button button-dark small">Get started <ArrowUpRight size={15} /></Link></>}</div>
       </header>
       {error && <div role="alert" className="notice error">{error}</div>}
       <main className={clsx("page-content", examMode && "exam-content")}>{children}</main>

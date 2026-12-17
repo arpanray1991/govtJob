@@ -17,7 +17,7 @@ export default function ProfilePage() {
     if (!user) return;
     createClient().from("profiles").select("full_name,avatar_url").eq("id", user.id).single().then(({ data, error }) => {
       if (error) setError(error.message);
-      else { setName(data.full_name); setAvatar(data.avatar_url || ""); }
+      else { const profile = data as { full_name: string; avatar_url: string | null }; setName(profile.full_name); setAvatar(profile.avatar_url || ""); }
     });
   }, [user]);
   async function save(event: React.FormEvent) {

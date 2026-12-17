@@ -30,7 +30,7 @@ test("admin access, reporting, content archives and guest analytics work end to 
   const archive = (kind: string, id: string) => rpc("admin_archive($1,$2::uuid)", [kind,id]);
   const examData = (series: string | null, level = 1, published = false) => ({
     series_id: series, level, title: "Admin practice", description: "Bilingual practice / अभ्यास",
-    category_id: originalCategory, duration_minutes: 10, total_marks: 5, negative_marking_rate: 0.25,
+    category_id: originalCategory, duration_minutes: 10, total_marks: 5, negative_marking_rate: 1,
     is_published: published
   });
   const questionData = (position = 1) => ({
@@ -117,12 +117,12 @@ test("admin access, reporting, content archives and guest analytics work end to 
       await role(learner);
       const resumed = await start(originalExam);
       assert.equal(resumed.id,originalSession.id);
-      assert.equal(resumed.total_marks,10);
+      assert.equal(resumed.total_marks,5);
       assert.equal(resumed.duration_minutes,10);
       const id = await submit(resumed.id);
       const result = await rpc<Result>("get_result($1::uuid)",[id]);
       assert.equal(result.score,0);
-      assert.equal(result.total_marks,10);
+      assert.equal(result.total_marks,5);
     });
 
     await t.test("admin creates categories, series and questions; publication enforces prerequisites", async () => {
@@ -166,7 +166,7 @@ test("admin access, reporting, content archives and guest analytics work end to 
       const resumed = await start(series);
       assert.equal(resumed.total_marks,5);
       assert.equal(resumed.duration_minutes,10);
-      assert.equal(resumed.negative_marking_rate,0.25);
+      assert.equal(resumed.negative_marking_rate,1);
       assert.equal(resumed.questions[0].id,question);
       resultId = await submit(active.id,{[question]:"B"});
       const result = await rpc<Result>("get_result($1::uuid)",[resultId]);

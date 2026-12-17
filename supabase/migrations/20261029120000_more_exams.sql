@@ -34,7 +34,7 @@ select
   ('10000000-0000-0000-0000-' || lpad(s.category::text, 12, '0'))::uuid,
   s.title,
   'English + Hindi. Five-question practice sets, not full-length official mocks. ' || s.subjects,
-  10, 5, 0.25, true
+  10, 5, 1, true
 from new_series s cross join generate_series(1, 10) level;
 
 -- Reusable syllabus-aligned items are shared across related exams. Within each

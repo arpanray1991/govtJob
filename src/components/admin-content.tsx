@@ -47,7 +47,7 @@ export function AdminContentManager() {
       id: null, series_id: root?.id ?? "", level: root ? Math.min(10, Math.max(...(content?.exams.filter(e => e.series_id === root.id).map(e => e.level) ?? [0])) + 1) : 1,
       category_id: root?.category_id ?? content?.categories[0]?.id ?? "",
       title: root?.title ?? "", description: root?.description ?? "",
-      duration_minutes: 10, total_marks: 5, negative_marking_rate: 0.25, is_published: false
+      duration_minutes: 10, total_marks: 5, negative_marking_rate: 1, is_published: false
     });
     setQuestionDraft(null); setError(""); setNotice("");
   }

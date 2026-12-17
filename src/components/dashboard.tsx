@@ -20,7 +20,7 @@ export function Dashboard() {
   if (loading) return <Loading />;
   if (!user) return <AuthRequired next="/dashboard" />;
   return <>
-    <section className="page-heading"><div><div className="eyebrow">EVERY ATTEMPT IS A STEP FORWARD</div><h1>Your progress, in perspective<span className="green-text">.</span></h1><p>Welcome back, {user.user_metadata.full_name || "aspirant"}. Let&apos;s turn your practice into progress.</p></div><Link href="/" className="button button-primary">Take a mock test <ArrowRight size={17} /></Link></section>
+    <section className="page-heading"><div><div className="eyebrow">EVERY ATTEMPT IS A STEP FORWARD</div><h1>Your progress, in perspective<span className="green-text">.</span></h1><p>Welcome back, {user.user_metadata?.full_name || "aspirant"}. Let&apos;s turn your practice into progress.</p></div><Link href="/" className="button button-primary">Take a mock test <ArrowRight size={17} /></Link></section>
     {error && <ErrorNotice message={error} />}
     <LevelProgress />
     {!data && !error ? <Loading /> : data && <><div className="stat-grid">{[

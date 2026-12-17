@@ -11,3 +11,7 @@ export function paletteState(answered: boolean, marked: boolean) {
 export function safeNext(value: string | null) {
   return value?.startsWith("/") && !value.startsWith("//") && !value.includes("\\") ? value : "/dashboard";
 }
+
+export function calculateExamScore(correct: number, incorrect: number) {
+  return correct - incorrect;
+}

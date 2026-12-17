@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
-import type { User } from "@supabase/supabase-js";
+type User = { id: string; email?: string; user_metadata?: { full_name?: string; avatar_url?: string } };
 import { createClient, isConfigured } from "@/lib/supabase/client";
 
 const AuthContext = createContext<{
@@ -17,13 +17,16 @@ export function Providers({ children }: { children: React.ReactNode }) {
     if (!isConfigured) return;
     const supabase = createClient();
     let active = true;
-    supabase.auth.getUser().then(({ data }) => {
-      if (active) { setUser(data.user); setLoading(false); }
-    });
-    const { data } = supabase.auth.onAuthStateChange((_event, session) => {
-      setUser(session?.user ?? null); setLoading(false);
-    });
-    return () => { active = false; data.subscription.unsubscribe(); };
+    const refreshUser = () => supabase.auth.getUser()
+      .then(({ data }: { data: { user: User | null } }) => {
+        if (active) { setUser(data?.user ?? null); setLoading(false); }
+      })
+      .catch(() => {
+        if (active) { setUser(null); setLoading(false); }
+      });
+    void refreshUser();
+    window.addEventListener("examforge-auth-change", refreshUser);
+    return () => { active = false; window.removeEventListener("examforge-auth-change", refreshUser); };
   }, []);
   useEffect(() => {
     if (!user || !isConfigured) { setAdminAccess(null); return; }

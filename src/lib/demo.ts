@@ -10,19 +10,19 @@ const baseExams = [
   {
     id: "20000000-0000-0000-0000-000000000001", category_id: demoCategories[0].id,
     title: "SSC CGL · Foundation Mock", description: "Build your foundation with a focused mix of quantitative aptitude, reasoning, English and general awareness.",
-    duration_minutes: 10, total_marks: 10, negative_marking_rate: 0.25, question_count: 5, categories: demoCategories[0]
+    duration_minutes: 10, total_marks: 5, negative_marking_rate: 1, question_count: 5, categories: demoCategories[0]
   },
   {
     id: "20000000-0000-0000-0000-000000000002", category_id: demoCategories[1].id,
     title: "IBPS PO · Prelims Practice", description: "Sharpen your speed and accuracy with exam-style numerical ability, logical reasoning and English questions.",
-    duration_minutes: 10, total_marks: 5, negative_marking_rate: 0.25, question_count: 5, categories: demoCategories[1]
+    duration_minutes: 10, total_marks: 5, negative_marking_rate: 1, question_count: 5, categories: demoCategories[1]
   },
   ...additionalExamSeries.map(series => {
     const category = demoCategories.find(category => category.id.endsWith(String(series.category).padStart(12, "0")))!;
     return {
       id: additionalExamId(series.number), category_id: category.id, categories: category,
       title: series.title, description: additionalExamDescription(series.subjects),
-      duration_minutes: 10, total_marks: 5, negative_marking_rate: 0.25, question_count: 5
+      duration_minutes: 10, total_marks: 5, negative_marking_rate: 1, question_count: 5
     };
   })
 ];
